@@ -23,19 +23,19 @@ Make sure you have the following installed:
 ## Technologies & Frameworks Used
 
 ### Backend
-Node.js ( JavaScript runtime environment )
-Express.js ( Web framework for handling HTTP requests )
-better-sqlite3 ( SQLite database connection and queries )
-cors ( Allows frontend to communicate with backend )
+Node.js ( JavaScript runtime environment ) |
+Express.js ( Web framework for handling HTTP requests ) |
+better-sqlite3 ( SQLite database connection and queries ) |
+cors ( Allows frontend to communicate with backend ) |
 
 ### Frontend
-HTML5 ( Structure and layout )
-CSS3 ( Custom styling )
-Bootstrap 5 ( Responsive UI components )
-JavaScript ( Frontend logic and API calls )
-Chart.js ( Interactive charts and visualizations )
-DataTables.js ( Sortable and searchable project table )
-Font Awesome ( Icons throughout the dashboard )
+HTML5 ( Structure and layout ) |
+CSS3 ( Custom styling ) |
+Bootstrap 5 ( Responsive UI components ) |
+JavaScript ( Frontend logic and API calls ) |
+Chart.js ( Interactive charts and visualizations ) |
+DataTables.js ( Sortable and searchable project table ) |
+Font Awesome ( Icons throughout the dashboard ) |
 
 ---
 
@@ -56,10 +56,10 @@ I followed the **MVC (Model-View-Controller)** pattern:
 ### API Endpoints
 [ Method ( Endpoint ) - Description ]
 
- GET ( /api/projects ) - Fetch all projects 
- POST ( /api/projects ) - Create a new project 
- PUT ( /api/projects/:id ) - Update existing project 
- DELETE ( /api/projects/:id ) - Delete a project 
+ GET ( /api/projects ) - Fetch all projects |
+ POST ( /api/projects ) - Create a new project |
+ PUT ( /api/projects/:id ) - Update existing project |
+ DELETE ( /api/projects/:id ) - Delete a project |
 
 ### Frontend Design
 - **Dashboard** → summary statistics and charts at a glance
