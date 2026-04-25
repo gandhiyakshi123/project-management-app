@@ -1,104 +1,167 @@
 /* ===== FONTS ===== */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+/* Using Raleway - clean government style font */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap');
 
-/* ===== ROOT VARIABLES ===== */
+/* ===== OPP COLOR VARIABLES ===== */
+/* These colors are taken directly from OPP's official website and LMS */
 :root {
-  --sidebar-width: 250px;
+  --sidebar-width: 260px;
   --topbar-height: 65px;
-  --primary: #4361ee;
-  --success: #2ec4b6;
-  --danger: #e63946;
-  --warning: #f4a261;
-  --dark: #1a1a2e;
-  --sidebar-bg: #1a1a2e;
-  --sidebar-text: #a8b2d8;
-  --sidebar-active: #4361ee;
-  --body-bg: #f0f2f5;
+
+  /* OPP Official Colors */
+  --opp-navy: #1b2a4a;        /* Dark navy - OPP sidebar color */
+  --opp-blue: #1a6496;        /* Medium blue - OPP topbar/links */
+  --opp-gold: #c9a84c;        /* Gold - from OPP badge */
+  --opp-gold-light: #f0d080;  /* Light gold for hover */
+  --opp-dark: #12203a;        /* Darker navy for depth */
+
+  /* UI Colors */
+  --body-bg: #f4f6f9;
   --card-bg: #ffffff;
   --text-dark: #2d3748;
   --text-muted: #718096;
   --border: #e2e8f0;
+
+  /* Status Colors */
+  --success: #2e7d32;
+  --warning: #e65100;
+  --danger: #c62828;
+  --info: #1565c0;
 }
 
 /* ===== GLOBAL ===== */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  /* Open Sans is clean and readable - good for government portals */
+  font-family: 'Open Sans', sans-serif;
   background: var(--body-bg);
   color: var(--text-dark);
   overflow-x: hidden;
 }
 
 /* ===== WRAPPER ===== */
+/* Flexbox layout - sidebar on left, content on right */
 .wrapper {
   display: flex;
   min-height: 100vh;
 }
 
 /* ===== SIDEBAR ===== */
+/* Fixed position - stays while content scrolls */
 #sidebar {
   width: var(--sidebar-width);
-  background: var(--sidebar-bg);
+  background: var(--opp-navy);
   min-height: 100vh;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 1000;
   transition: all 0.3s ease;
-  box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+  box-shadow: 3px 0 10px rgba(0,0,0,0.2);
 }
 
+/* OPP Logo area at top of sidebar */
 .sidebar-header {
-  padding: 25px 20px;
-  color: white;
-  font-size: 1.2rem;
-  font-weight: 700;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 0;
+  border-bottom: 3px solid var(--opp-gold); /* Gold line - OPP brand */
+}
+
+.sidebar-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  padding: 18px 20px;
+  text-decoration: none;
 }
 
-.sidebar-header i {
-  color: var(--primary);
-  font-size: 1.4rem;
+.sidebar-logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
 }
 
+.sidebar-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-logo-text .opp-title {
+  color: white;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sidebar-logo-text .opp-subtitle {
+  color: var(--opp-gold);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Sidebar navigation label */
+.sidebar-label {
+  padding: 15px 20px 8px;
+  color: rgba(255,255,255,0.35);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Sidebar navigation links */
 #sidebar ul {
-  padding: 15px 0;
+  padding: 5px 0 15px;
 }
 
 #sidebar ul li a {
   display: flex;
   align-items: center;
-  padding: 13px 25px;
-  color: var(--sidebar-text);
+  padding: 12px 20px;
+  color: rgba(255,255,255,0.7);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 500;
   transition: all 0.2s ease;
   border-left: 3px solid transparent;
+  gap: 12px;
 }
 
 #sidebar ul li a:hover {
   color: white;
-  background: rgba(255,255,255,0.05);
-  border-left-color: var(--primary);
+  background: rgba(255,255,255,0.07);
+  border-left-color: var(--opp-gold);
 }
 
+/* Active/selected sidebar item */
 #sidebar ul li.active a {
   color: white;
-  background: rgba(67,97,238,0.15);
-  border-left-color: var(--primary);
+  background: rgba(201,168,76,0.15); /* Gold tint background */
+  border-left-color: var(--opp-gold);
 }
 
 #sidebar ul li a i {
-  width: 20px;
-  font-size: 1rem;
+  width: 18px;
+  font-size: 0.9rem;
+  opacity: 0.85;
 }
 
-/* ===== CONTENT ===== */
+/* Sidebar bottom - version info */
+.sidebar-footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 15px 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.3);
+  font-size: 0.72rem;
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+/* Offset by sidebar width */
 #content {
   margin-left: var(--sidebar-width);
   width: calc(100% - var(--sidebar-width));
@@ -106,180 +169,229 @@ body {
   transition: all 0.3s ease;
 }
 
-/* ===== TOPBAR ===== */
+/* ===== TOP NAVIGATION BAR ===== */
+/* Matches OPP portal blue topbar */
 .topbar {
   height: var(--topbar-height);
-  background: white;
+  background: var(--opp-blue);
   padding: 0 25px;
   display: flex;
   align-items: center;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   position: sticky;
   top: 0;
   z-index: 999;
 }
 
+/* Hamburger menu button */
 #sidebarToggle {
-  background: none;
+  background: rgba(255,255,255,0.15);
   border: none;
-  font-size: 1.2rem;
-  color: var(--text-dark);
+  color: white;
+  font-size: 1rem;
   cursor: pointer;
-  padding: 5px 10px;
-  border-radius: 8px;
+  padding: 7px 11px;
+  border-radius: 6px;
   transition: background 0.2s;
 }
 
 #sidebarToggle:hover {
-  background: var(--body-bg);
+  background: rgba(255,255,255,0.25);
 }
 
-/* ===== STAT CARDS ===== */
+/* Page title in topbar */
+.topbar h5 {
+  color: white !important;
+  font-family: 'Raleway', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+/* Current date display */
+#currentDate {
+  color: rgba(255,255,255,0.75) !important;
+  font-size: 0.8rem;
+}
+
+/* ===== BREADCRUMB ===== */
+/* Shows user where they are - good UX practice */
+.page-breadcrumb {
+  padding: 10px 25px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.page-breadcrumb span {
+  color: var(--opp-blue);
+  font-weight: 500;
+}
+
+/* ===== SUMMARY STAT CARDS ===== */
 .stat-card {
-  border-radius: 16px;
-  padding: 25px;
+  background: white;
+  border-radius: 8px;
+  padding: 20px 22px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: white;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border-left: 5px solid;     /* Colored left border - government style */
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  cursor: default;
 }
 
 .stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
-.card-blue  { background: linear-gradient(135deg, #4361ee, #3a86ff); }
-.card-green { background: linear-gradient(135deg, #2ec4b6, #06d6a0); }
-.card-teal  { background: linear-gradient(135deg, #0096c7, #48cae4); }
-.card-red   { background: linear-gradient(135deg, #e63946, #f4436c); }
+/* Each card has different border color */
+.card-blue  { border-left-color: var(--opp-blue); }
+.card-green { border-left-color: #2e7d32; }
+.card-teal  { border-left-color: #00838f; }
+.card-red   { border-left-color: var(--danger); }
 
 .stat-number {
   font-size: 2rem;
   font-weight: 700;
+  font-family: 'Raleway', sans-serif;
+  color: var(--text-dark);
   line-height: 1;
 }
 
 .stat-label {
-  font-size: 0.85rem;
-  opacity: 0.9;
-  margin-top: 5px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
   font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
+/* Icon on right side of stat card */
 .stat-icon {
-  font-size: 2.5rem;
-  opacity: 0.3;
+  font-size: 2rem;
+  opacity: 0.12;
+  color: var(--text-dark);
 }
 
 /* ===== CARDS ===== */
 .card {
-  border: none;
-  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   background: var(--card-bg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 }
 
 .card-header {
   background: white;
-  border-bottom: 1px solid var(--border);
-  padding: 15px 20px;
+  border-bottom: 2px solid var(--border);
+  padding: 14px 20px;
   font-weight: 600;
-  font-size: 0.95rem;
-  border-radius: 16px 16px 0 0 !important;
-  color: var(--text-dark);
+  font-size: 0.9rem;
+  border-radius: 8px 8px 0 0 !important;
+  color: var(--opp-navy);
+  font-family: 'Raleway', sans-serif;
+}
+
+/* Blue left accent on card headers */
+.card-header::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  background: var(--opp-blue);
+  border-radius: 2px;
+  margin-right: 10px;
+  vertical-align: middle;
 }
 
 /* ===== TABLE ===== */
 .table {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
 }
 
 .table thead th {
   font-weight: 600;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 14px 12px;
+  letter-spacing: 0.8px;
+  padding: 13px 12px;
+  color: white;
+}
+
+/* OPP navy table header */
+.table-dark {
+  background: var(--opp-navy) !important;
 }
 
 .table tbody td {
-  padding: 12px;
+  padding: 11px 12px;
   vertical-align: middle;
+  border-color: #f0f4f8;
 }
 
 .table-hover tbody tr:hover {
-  background: #f8faff;
+  background: #f0f5fb;
 }
 
-/* ===== BADGES ===== */
+/* ===== STATUS & PRIORITY BADGES ===== */
+/* Color coded pills - makes it easy to scan */
 .badge-status, .badge-priority {
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 50px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
+  display: inline-block;
 }
 
 /* Status Colors */
-.status-planning    { background: #e8f4fd; color: #2196f3; }
-.status-inprogress  { background: #e8f8f5; color: #2ec4b6; }
-.status-onhold      { background: #fff8e1; color: #f4a261; }
-.status-completed   { background: #e8f8e8; color: #4caf50; }
-.status-cancelled   { background: #fde8e8; color: #e63946; }
+.status-planning   { background: #e3f2fd; color: #1565c0; }
+.status-inprogress { background: #e8f5e9; color: #2e7d32; }
+.status-onhold     { background: #fff3e0; color: #e65100; }
+.status-completed  { background: #e0f2f1; color: #00695c; }
+.status-cancelled  { background: #ffebee; color: #c62828; }
 
 /* Priority Colors */
-.priority-low      { background: #e8f8e8; color: #4caf50; }
-.priority-medium   { background: #fff8e1; color: #f4a261; }
-.priority-high     { background: #fde8e8; color: #e63946; }
-.priority-critical { background: #3d0000; color: #ff6b6b; }
+.priority-low      { background: #e8f5e9; color: #2e7d32; }
+.priority-medium   { background: #fff8e1; color: #f57f17; }
+.priority-high     { background: #fff3e0; color: #e65100; }
+.priority-critical { background: #ffebee; color: #c62828; font-weight: 700; }
 
 /* ===== ACTION BUTTONS ===== */
+/* Small icon buttons for edit/delete in table */
 .btn-action {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
   border: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 
-.btn-edit {
-  background: #e8f4fd;
-  color: #2196f3;
-}
-
-.btn-edit:hover {
-  background: #2196f3;
-  color: white;
-}
-
-.btn-delete {
-  background: #fde8e8;
-  color: #e63946;
-}
-
-.btn-delete:hover {
-  background: #e63946;
-  color: white;
-}
+.btn-edit   { background: #e3f2fd; color: #1565c0; }
+.btn-edit:hover   { background: #1565c0; color: white; }
+.btn-delete { background: #ffebee; color: #c62828; }
+.btn-delete:hover { background: #c62828; color: white; }
 
 /* ===== MODAL ===== */
 .modal-content {
   border: none;
-  border-radius: 16px;
+  border-radius: 8px;
   overflow: hidden;
 }
 
+/* OPP navy modal header */
 .modal-header {
-  background: linear-gradient(135deg, #4361ee, #3a86ff);
+  background: var(--opp-navy);
   color: white;
-  padding: 20px 25px;
+  padding: 18px 25px;
+  border-bottom: 3px solid var(--opp-gold);
 }
 
 .modal-header .btn-close {
@@ -288,106 +400,123 @@ body {
 
 .modal-title {
   font-weight: 700;
+  font-family: 'Raleway', sans-serif;
+  font-size: 1rem;
 }
 
-.modal-body {
-  padding: 25px;
-}
+.modal-body { padding: 25px; }
 
 .modal-footer {
   padding: 15px 25px;
   border-top: 1px solid var(--border);
+  background: #f8fafc;
 }
 
-/* ===== FORM ===== */
+/* ===== FORM CONTROLS ===== */
 .form-control, .form-select {
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  padding: 10px 15px;
-  font-size: 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e0;
+  padding: 9px 13px;
+  font-size: 0.88rem;
   transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: 'Open Sans', sans-serif;
 }
 
 .form-control:focus, .form-select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(67,97,238,0.15);
+  border-color: var(--opp-blue);
+  box-shadow: 0 0 0 3px rgba(26,100,150,0.15);
 }
 
 .form-label {
-  font-size: 0.88rem;
-  color: var(--text-dark);
-  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--opp-navy);
+  margin-bottom: 5px;
 }
 
 /* ===== BUTTONS ===== */
+/* OPP blue primary button */
 .btn-primary {
-  background: linear-gradient(135deg, #4361ee, #3a86ff);
+  background: var(--opp-blue);
   border: none;
-  border-radius: 10px;
+  border-radius: 6px;
   font-weight: 600;
-  padding: 10px 20px;
+  padding: 9px 20px;
+  font-size: 0.88rem;
   transition: all 0.2s ease;
+  font-family: 'Open Sans', sans-serif;
 }
 
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 15px rgba(67,97,238,0.4);
-  background: linear-gradient(135deg, #3451d1, #2a75ee);
+  background: #135075;
+  box-shadow: 0 3px 10px rgba(26,100,150,0.35);
 }
 
 .btn-secondary {
-  border-radius: 10px;
+  border-radius: 6px;
   font-weight: 600;
+  font-size: 0.88rem;
 }
 
 .btn-danger {
-  border-radius: 10px;
+  border-radius: 6px;
   font-weight: 600;
+  font-size: 0.88rem;
 }
 
-/* ===== TOAST ===== */
+/* ===== TOAST NOTIFICATION ===== */
 .toast {
-  border-radius: 12px;
+  border-radius: 8px;
   min-width: 280px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  font-size: 0.88rem;
 }
 
-/* ===== FILTERS ===== */
-#filterBureau {
-  border-radius: 10px;
-}
-
-/* ===== DATATABLE ===== */
-.dataTables_wrapper .dataTables_filter input {
-  border-radius: 10px;
+/* ===== FILTER SECTION ===== */
+.filter-section {
+  background: white;
+  border-radius: 8px;
   border: 1px solid var(--border);
+}
+
+/* ===== DATATABLE CUSTOMIZATION ===== */
+.dataTables_wrapper .dataTables_filter input {
+  border-radius: 6px;
+  border: 1px solid #cbd5e0;
   padding: 6px 12px;
+  font-size: 0.85rem;
 }
 
 .dataTables_wrapper .dataTables_length select {
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e0;
+  padding: 5px 30px 5px 10px;  /* extra right padding for the arrow */
+  appearance: none;
+  margin: 0 6px;                /* small gap between Show and entries */
 }
 
-/* ===== SIDEBAR COLLAPSED ===== */
-#sidebar.collapsed {
-  width: 0;
-  overflow: hidden;
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background: var(--opp-blue) !important;
+  border-color: var(--opp-blue) !important;
+  color: white !important;
+  border-radius: 4px;
 }
 
-#content.expanded {
-  margin-left: 0;
-  width: 100%;
-}
+/* ===== SIDEBAR COLLAPSED STATE ===== */
+/* When hamburger is clicked */
+#sidebar.collapsed { width: 0; overflow: hidden; }
+#content.expanded  { margin-left: 0; width: 100%; }
 
-/* ===== SCROLLBAR ===== */
-::-webkit-scrollbar { width: 6px; }
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: #f1f1f1; }
-::-webkit-scrollbar-thumb { background: #c0c0c0; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #a0a0a0; }
+::-webkit-scrollbar-thumb {
+  background: var(--opp-blue);
+  border-radius: 10px;
+  opacity: 0.5;
+}
 
-/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE - MOBILE ===== */
 @media (max-width: 768px) {
   #sidebar { width: 0; overflow: hidden; }
   #content { margin-left: 0; width: 100%; }

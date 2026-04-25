@@ -18,12 +18,21 @@
 <body>
 
   <!-- SIDEBAR -->
-  <div class="wrapper">
-    <nav id="sidebar">
-      <div class="sidebar-header">
-        <i class="fa fa-diagram-project me-2"></i>
-        <span>PM Dashboard</span>
-      </div>
+<div class="wrapper">
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <!-- OPP Logo from official website -->
+      <a class="sidebar-logo" href="#">
+        <img src="https://www.opp.ca/templates/images/flash.svg" 
+             alt="OPP Logo"
+             onerror="this.style.display='none'"/>
+        <div class="sidebar-logo-text">
+          <span class="opp-title">OPP</span>
+          <span class="opp-subtitle">Project Management</span>
+        </div>
+      </a>
+    </div>
+    <div class="sidebar-label">Navigation</div>
       <ul class="list-unstyled">
         <li class="active">
           <a href="#dashboard" onclick="showSection('dashboard')">
@@ -61,6 +70,9 @@
           </button>
         </div>
       </nav>
+
+      <!-- BREADCRUMB -->
+      <div class="page-breadcrumb">Home &nbsp;/&nbsp; <span id="breadcrumbText">Dashboard</span></div>
 
       <!-- DASHBOARD SECTION -->
       <div id="dashboard" class="section p-4">
@@ -141,7 +153,7 @@
 
         <!-- RECENT PROJECTS -->
         <div class="card shadow-sm">
-          <div class="card-header d-flex justify-content-between align-items-center">
+          <div class="card-header d-flex left-content-between align-items-center">
             <span><i class="fa fa-clock me-2 text-primary"></i>Recent Projects</span>
           </div>
           <div class="card-body p-0">
@@ -319,9 +331,8 @@
               <div class="invalid-feedback">Start date is required</div>
             </div>
             <div class="col-md-6">
-              <label class="form-label fw-bold">End Date <span class="text-danger">*</span></label>
+              <label class="form-label fw-bold">End Date <span class="text-muted">(Optional)</span></label>
               <input type="date" class="form-control" id="endDate"/>
-              <div class="invalid-feedback">End date is required</div>
             </div>
             <div class="col-12">
               <label class="form-label fw-bold">Description</label>

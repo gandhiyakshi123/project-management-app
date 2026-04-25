@@ -43,6 +43,9 @@ function showSection(section) {
   };
   document.getElementById('pageTitle').textContent = titles[section];
 
+  // updates breadcrumb too
+  document.getElementById('breadcrumbText').textContent = titles[section];
+
   // Update active sidebar link
   document.querySelectorAll('#sidebar ul li').forEach(li => li.classList.remove('active'));
   event.target.closest('li').classList.add('active');
@@ -83,9 +86,17 @@ function updateSummaryCards() {
 
 // ===== RENDER PROJECTS TABLE =====
 function renderProjectsTable(projects) {
+  // Step 1 - Destroy existing DataTable first if it exists
+  if (dataTable) {
+    dataTable.destroy();
+    dataTable = null;
+  }
+
+  // Step 2 - Clear the table body manually
   const tbody = document.getElementById('projectsBody');
   tbody.innerHTML = '';
 
+  // Step 3 - Rebuild rows with fresh data
   projects.forEach(p => {
     tbody.innerHTML += `
       <tr>
@@ -108,15 +119,18 @@ function renderProjectsTable(projects) {
     `;
   });
 
-  // Initialize or refresh DataTable
-  if (dataTable) {
-    dataTable.destroy();
-  }
+  // Step 4 - Reinitialize DataTable with fresh data
   dataTable = $('#projectsTable').DataTable({
     pageLength: 10,
     order: [[0, 'desc']],
-    columnDefs: [{ orderable: false, targets: 7 }]
+    columnDefs: [{ orderable: false, targets: 7 }],
+    // This makes sure old data is cleared before redraw
+    retrieve: false,
+    destroy: true
   });
+
+  // Step 5 - Reset any active filters after refresh
+  $.fn.dataTable.ext.search = [];
 }
 
 // ===== RENDER RECENT PROJECTS (Dashboard) =====
@@ -257,15 +271,26 @@ function filterProjects() {
   const priority = document.getElementById('filterPriority').value;
   const bureau = document.getElementById('filterBureau').value.toLowerCase();
 
-  const filtered = allProjects.filter(p => {
-    return (
-      (status === '' || p.status === status) &&
-      (priority === '' || p.priority === priority) &&
-      (bureau === '' || p.bureau.toLowerCase().includes(bureau))
-    );
-  });
+  // Use DataTable's built-in search instead of re-rendering
+  if (dataTable) {
+    // Clear previous filters
+    $.fn.dataTable.ext.search = [];
 
-  renderProjectsTable(filtered);
+    // Add our custom filter
+    $.fn.dataTable.ext.search.push(function(settings, data) {
+      const rowStatus   = data[3]; // column index 3 = Status
+      const rowPriority = data[4]; // column index 4 = Priority
+      const rowBureau   = data[2]; // column index 2 = Bureau
+
+      const statusMatch   = status === '' || rowStatus === status;
+      const priorityMatch = priority === '' || rowPriority === priority;
+      const bureauMatch   = bureau === '' || rowBureau.toLowerCase().includes(bureau);
+
+      return statusMatch && priorityMatch && bureauMatch;
+    });
+
+    dataTable.draw(); // Redraw table with filters applied
+  }
 }
 
 // ===== RESET FILTERS =====
@@ -273,7 +298,10 @@ function resetFilters() {
   document.getElementById('filterStatus').value = '';
   document.getElementById('filterPriority').value = '';
   document.getElementById('filterBureau').value = '';
-  renderProjectsTable(allProjects);
+
+  // Clear all custom filters
+  $.fn.dataTable.ext.search = [];
+  if (dataTable) dataTable.draw();
 }
 
 // ===== OPEN ADD MODAL =====
@@ -375,7 +403,7 @@ async function confirmDelete() {
 // ===== FORM VALIDATION =====
 function validateForm() {
   let isValid = true;
-  const fields = ['projectName', 'bureau', 'status', 'priority', 'startDate', 'endDate'];
+  const fields = ['projectName', 'bureau', 'status', 'priority', 'startDate'];
 
   fields.forEach(fieldId => {
     const field = document.getElementById(fieldId);
