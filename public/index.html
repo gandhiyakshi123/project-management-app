@@ -158,7 +158,7 @@
           </div>
           <div class="card-body p-0">
             <table class="table table-hover mb-0">
-              <thead class="table-light">
+              <thead class="table-dark">
                 <tr>
                   <th>Project Name</th>
                   <th>Bureau</th>
@@ -241,43 +241,38 @@
       </div>
 
       <!-- ANALYTICS SECTION -->
-      <div id="charts" class="section p-4" style="display:none">
-        <div class="row g-3">
-          <div class="col-md-6">
-            <div class="card shadow-sm">
-              <div class="card-header">
-                <i class="fa fa-chart-pie me-2 text-primary"></i>Status Breakdown
-              </div>
-              <div class="card-body">
-                <canvas id="statusChart2"></canvas>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="card shadow-sm">
-              <div class="card-header">
-                <i class="fa fa-chart-bar me-2 text-success"></i>Bureau Breakdown
-              </div>
-              <div class="card-body">
-                <canvas id="bureauChart2"></canvas>
-              </div>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="card shadow-sm">
-              <div class="card-header">
-                <i class="fa fa-chart-line me-2 text-warning"></i>Priority Overview
-              </div>
-              <div class="card-body">
-                <canvas id="priorityChart2"></canvas>
-              </div>
-            </div>
-          </div>
+<div id="charts" class="section p-4" style="display:none">
+  <div class="row g-3">
+
+   
+
+    <!-- SUMMARY TABLE -->
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header">
+          <i class="fa fa-table me-2 text-success"></i>
+          Status & Priority Summary Table
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-bordered table-hover mb-0" id="summaryTable">
+            <thead class="table-dark">
+              <tr>
+                <th>Status</th>
+                <th class="text-center">🟢 Low</th>
+                <th class="text-center">🟡 Medium</th>
+                <th class="text-center">🔴 High</th>
+                <th class="text-center">⛔ Critical</th>
+                <th class="text-center">Total</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
         </div>
       </div>
-
     </div>
+
   </div>
+</div>
 
   <!-- ADD/EDIT MODAL -->
   <div class="modal fade" id="projectModal" tabindex="-1">

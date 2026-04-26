@@ -1,3 +1,8 @@
+## Live Demo
+[Click here to view live app](https://project-management-app-prod.up.railway.app)
+> Run locally to see pre-populated project data.
+
+
 # Project Management Dashboard
 
 ## How to Run the Application

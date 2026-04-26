@@ -68,6 +68,12 @@ async function fetchProjects() {
     renderDashboardCharts();
     renderRecentProjects();
 
+    // Re-render analytics if that section is currently visible
+    const analyticsSection = document.getElementById('charts');
+    if (analyticsSection && analyticsSection.style.display !== 'none') {
+      renderAnalyticsCharts();
+    }
+
   } catch (error) {
     showToast('Failed to load projects', 'danger');
   }
@@ -164,9 +170,7 @@ function renderDashboardCharts() {
 
 // ===== RENDER ANALYTICS CHARTS =====
 function renderAnalyticsCharts() {
-  renderStatusChart('statusChart2');
-  renderBureauChart('bureauChart2');
-  renderPriorityChart('priorityChart2');
+  renderSummaryTable();
 }
 
 // ===== STATUS CHART (Donut) =====
@@ -478,4 +482,126 @@ function getPriorityClass(priority) {
 // Prevent any browser permission requests
 if (navigator.permissions) {
   console.log('App initialized');
+}
+
+
+
+
+
+// ===== STATUS vs PRIORITY GROUPED BAR CHART =====
+function renderStatusPriorityChart() {
+  const canvas = document.getElementById('statusPriorityChart');
+  if (!canvas) return;
+  if (canvas._chart) canvas._chart.destroy();
+
+  const statuses   = ['Planning', 'In Progress', 'On Hold', 'Completed', 'Cancelled'];
+  const priorities = ['Low', 'Medium', 'High', 'Critical'];
+
+  // Colors for each priority
+  const colors = {
+    'Low'      : 'rgba(76, 175, 80, 0.8)',   // Green
+    'Medium'   : 'rgba(255, 193, 7, 0.8)',   // Yellow
+    'High'     : 'rgba(255, 87, 34, 0.8)',   // Orange
+    'Critical' : 'rgba(198, 40, 40, 0.8)'    // Dark Red
+  };
+
+  // Build datasets - one per priority
+  const datasets = priorities.map(priority => ({
+    label: priority,
+    data: statuses.map(status =>
+      allProjects.filter(p => p.status === status && p.priority === priority).length
+    ),
+    backgroundColor: colors[priority],
+    borderRadius: 6,
+    borderWidth: 0
+  }));
+
+  canvas._chart = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: statuses,
+      datasets: datasets
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { padding: 20, font: { size: 12 } }
+        },
+        tooltip: {
+          callbacks: {
+            // Custom tooltip showing priority + status + count
+            title: (items) => `Status: ${items[0].label}`,
+            label: (item) => ` ${item.dataset.label} Priority: ${item.raw} projects`
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { font: { size: 12 } }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 1 },
+          grid: { color: '#f0f0f0' },
+          title: {
+            display: true,
+            text: 'Number of Projects',
+            font: { size: 12 }
+          }
+        }
+      }
+    }
+  });
+}
+
+// ===== STATUS vs PRIORITY SUMMARY TABLE =====
+function renderSummaryTable() {
+  const statuses   = ['Planning', 'In Progress', 'On Hold', 'Completed', 'Cancelled'];
+  const priorities = ['Low', 'Medium', 'High', 'Critical'];
+  const tbody      = document.getElementById('summaryTableBody');
+
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  let totalLow = 0, totalMedium = 0, totalHigh = 0, totalCritical = 0;
+
+  statuses.forEach(status => {
+    const low      = allProjects.filter(p => p.status === status && p.priority === 'Low').length;
+    const medium   = allProjects.filter(p => p.status === status && p.priority === 'Medium').length;
+    const high     = allProjects.filter(p => p.status === status && p.priority === 'High').length;
+    const critical = allProjects.filter(p => p.status === status && p.priority === 'Critical').length;
+    const total    = low + medium + high + critical;
+
+    // Add to grand totals
+    totalLow      += low;
+    totalMedium   += medium;
+    totalHigh     += high;
+    totalCritical += critical;
+
+    tbody.innerHTML += `
+      <tr>
+        <td><span class="badge-status ${getStatusClass(status)}">${status}</span></td>
+        <td class="text-center">${low > 0 ? `<strong>${low}</strong>` : '<span class="text-muted">-</span>'}</td>
+        <td class="text-center">${medium > 0 ? `<strong>${medium}</strong>` : '<span class="text-muted">-</span>'}</td>
+        <td class="text-center">${high > 0 ? `<strong>${high}</strong>` : '<span class="text-muted">-</span>'}</td>
+        <td class="text-center">${critical > 0 ? `<span class="text-danger fw-bold">${critical}</span>` : '<span class="text-muted">-</span>'}</td>
+        <td class="text-center"><strong>${total}</strong></td>
+      </tr>
+    `;
+  });
+
+  // Grand total row at the bottom
+  tbody.innerHTML += `
+    <tr class="table-dark">
+      <td><strong>Total</strong></td>
+      <td class="text-center"><strong>${totalLow}</strong></td>
+      <td class="text-center"><strong>${totalMedium}</strong></td>
+      <td class="text-center"><strong>${totalHigh}</strong></td>
+      <td class="text-center text-danger"><strong>${totalCritical}</strong></td>
+      <td class="text-center"><strong>${totalLow + totalMedium + totalHigh + totalCritical}</strong></td>
+    </tr>
+  `;
 }
