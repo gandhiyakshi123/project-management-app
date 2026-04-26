@@ -1,5 +1,8 @@
 // ===== API URL =====
-const API = 'http://localhost:3000/api/projects';
+// Automatically uses Railway URL when live, localhost when developing
+const API = window.location.hostname === 'localhost'
+  ? 'http://localhost:3000/api/projects'
+  : '/api/projects';
 
 // ===== GLOBAL VARIABLES =====
 let allProjects = [];
