@@ -181,7 +181,7 @@ function renderStatusChart(canvasId) {
   // Destroy existing chart if any
   if (canvas._chart) canvas._chart.destroy();
 
-  const statuses = ['Planning', 'In Progress', 'On Hold', 'Completed', 'Cancelled'];
+  const statuses = ['Not started', 'Planning', 'In Progress', 'On Hold', 'Completed', 'Cancelled'];
   const counts = statuses.map(s => allProjects.filter(p => p.status === s).length);
 
   canvas._chart = new Chart(canvas, {
@@ -459,6 +459,7 @@ function showToast(message, type) {
 // ===== HELPER: STATUS CSS CLASS =====
 function getStatusClass(status) {
   const map = {
+    'Not started': 'status-notstarted',
     'Planning': 'status-planning',
     'In Progress': 'status-inprogress',
     'On Hold': 'status-onhold',
@@ -494,7 +495,7 @@ function renderStatusPriorityChart() {
   if (!canvas) return;
   if (canvas._chart) canvas._chart.destroy();
 
-  const statuses   = ['Planning', 'In Progress', 'On Hold', 'Completed', 'Cancelled'];
+  const statuses   = ['Not started', 'Planning', 'In Progress', 'On Hold', 'Completed', 'Cancelled'];
   const priorities = ['Low', 'Medium', 'High', 'Critical'];
 
   // Colors for each priority
@@ -559,7 +560,7 @@ function renderStatusPriorityChart() {
 
 // ===== STATUS vs PRIORITY SUMMARY TABLE =====
 function renderSummaryTable() {
-  const statuses   = ['Planning', 'In Progress', 'On Hold', 'Completed', 'Cancelled'];
+  const statuses   = ['Not started', 'Planning', 'In Progress', 'On Hold', 'Completed', 'Cancelled'];
   const priorities = ['Low', 'Medium', 'High', 'Critical'];
   const tbody      = document.getElementById('summaryTableBody');
 
