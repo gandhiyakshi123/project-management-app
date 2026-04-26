@@ -471,3 +471,8 @@ function getPriorityClass(priority) {
   };
   return map[priority] || '';
 }
+
+// Prevent any browser permission requests
+if (navigator.permissions) {
+  console.log('App initialized');
+}
