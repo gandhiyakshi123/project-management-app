@@ -369,7 +369,7 @@ async function saveProject() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
-      showToast('✅ Project updated successfully!', 'success');
+      showToast('Project updated successfully!', 'success');
     } else {
       // CREATE new project
       await fetch(API, {
@@ -377,7 +377,7 @@ async function saveProject() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
-      showToast('✅ Project created successfully!', 'success');
+      showToast('Project created successfully!', 'success');
     }
 
     // Close modal and refresh
@@ -400,7 +400,7 @@ async function confirmDelete() {
   try {
     await fetch(`${API}/${deleteId}`, { method: 'DELETE' });
     bootstrap.Modal.getInstance(document.getElementById('deleteModal')).hide();
-    showToast('🗑️ Project deleted!', 'danger');
+    showToast('Project deleted!', 'danger');
     fetchProjects();
   } catch (error) {
     showToast('Failed to delete!', 'danger');
