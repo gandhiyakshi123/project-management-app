@@ -58,7 +58,7 @@
       <!-- TOPBAR -->
       <nav class="navbar navbar-expand-lg topbar">
         <div class="d-flex align-items-center">
-          <button id="sidebarToggle">
+          <button id="sidebarToggle" type="button" aria-label="Toggle navigation" aria-expanded="true">
             <i class="fa fa-bars"></i>
           </button>
           <h5 class="mb-0 ms-3 fw-bold" id="pageTitle">Dashboard</h5>
@@ -79,7 +79,7 @@
 
         <!-- SUMMARY CARDS -->
         <div class="row g-3 mb-4">
-          <div class="col-xl-3 col-md-6">
+          <div class="col-xl-3 col-md-6 col-sm-6">
             <div class="stat-card card-blue">
               <div class="stat-info">
                 <div class="stat-number" id="totalProjects">0</div>
@@ -88,7 +88,7 @@
               <div class="stat-icon"><i class="fa fa-folder-open"></i></div>
             </div>
           </div>
-          <div class="col-xl-3 col-md-6">
+          <div class="col-xl-3 col-md-6 col-sm-6">
             <div class="stat-card card-green">
               <div class="stat-info">
                 <div class="stat-number" id="inProgressCount">0</div>
@@ -97,7 +97,7 @@
               <div class="stat-icon"><i class="fa fa-spinner"></i></div>
             </div>
           </div>
-          <div class="col-xl-3 col-md-6">
+          <div class="col-xl-3 col-md-6 col-sm-6">
             <div class="stat-card card-teal">
               <div class="stat-info">
                 <div class="stat-number" id="completedCount">0</div>
@@ -106,7 +106,7 @@
               <div class="stat-icon"><i class="fa fa-check-circle"></i></div>
             </div>
           </div>
-          <div class="col-xl-3 col-md-6">
+          <div class="col-xl-3 col-md-6 col-sm-6">
             <div class="stat-card card-red">
               <div class="stat-info">
                 <div class="stat-number" id="criticalCount">0</div>
@@ -119,7 +119,7 @@
 
         <!-- CHARTS ROW -->
         <div class="row g-3 mb-4">
-          <div class="col-md-4">
+          <div class="col-lg-4 col-md-6">
             <div class="card shadow-sm h-100">
               <div class="card-header">
                 <i class="fa fa-chart-pie me-2 text-primary"></i>Projects by Status
@@ -129,7 +129,7 @@
               </div>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-lg-4 col-md-6">
             <div class="card shadow-sm h-100">
               <div class="card-header">
                 <i class="fa fa-chart-bar me-2 text-success"></i>Projects by Priority
@@ -139,7 +139,7 @@
               </div>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-lg-4 col-md-6">
             <div class="card shadow-sm h-100">
               <div class="card-header">
                 <i class="fa fa-chart-bar me-2 text-warning"></i>Projects by Bureau
@@ -156,7 +156,7 @@
           <div class="card-header d-flex left-content-between align-items-center">
             <span><i class="fa fa-clock me-2 text-primary"></i>Recent Projects</span>
           </div>
-          <div class="card-body p-0">
+          <div class="card-body p-0 table-responsive">
             <table class="table table-hover mb-0">
               <thead class="table-dark">
                 <tr>
@@ -184,7 +184,7 @@
           </div>
           <div class="card-body">
             <div class="row g-2">
-              <div class="col-md-3">
+              <div class="col-lg-3 col-md-6 col-sm-6">
                 <select class="form-select" id="filterStatus" onchange="filterProjects()">
                   <option value="">All Statuses</option>
                   <option>Not started</option>
@@ -195,7 +195,7 @@
                   <option>Cancelled</option>
                 </select>
               </div>
-              <div class="col-md-3">
+              <div class="col-lg-3 col-md-6 col-sm-6">
                 <select class="form-select" id="filterPriority" onchange="filterProjects()">
                   <option value="">All Priorities</option>
                   <option>Low</option>
@@ -204,10 +204,10 @@
                   <option>Critical</option>
                 </select>
               </div>
-              <div class="col-md-3">
+              <div class="col-lg-3 col-md-6 col-sm-6">
                 <input type="text" class="form-control" id="filterBureau" placeholder="Search by Bureau..." oninput="filterProjects()"/>
               </div>
-              <div class="col-md-3">
+              <div class="col-lg-3 col-md-6 col-sm-6">
                 <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
                   <i class="fa fa-rotate-left me-1"></i> Reset
                 </button>
@@ -221,7 +221,7 @@
           <div class="card-header">
             <i class="fa fa-table me-2 text-primary"></i>All Projects
           </div>
-          <div class="card-body">
+          <div class="card-body table-responsive">
             <table id="projectsTable" class="table table-striped table-hover w-100">
               <thead class="table-dark">
                 <tr>
@@ -254,7 +254,7 @@
           <i class="fa fa-table me-2 text-success"></i>
           Status & Priority Summary Table
         </div>
-        <div class="card-body p-0">
+        <div class="card-body p-0 table-responsive">
           <table class="table table-bordered table-hover mb-0" id="summaryTable">
             <thead class="table-dark">
               <tr>
@@ -277,7 +277,7 @@
 
   <!-- ADD/EDIT MODAL -->
   <div class="modal fade" id="projectModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title fw-bold" id="modalTitle">
@@ -372,7 +372,7 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
+  <div class="toast-wrap position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
     <div id="toast" class="toast align-items-center text-white border-0">
       <div class="d-flex">
         <div class="toast-body fw-bold" id="toastMessage"></div>
