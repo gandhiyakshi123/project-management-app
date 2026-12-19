@@ -24,9 +24,18 @@ function setCurrentDate() {
 
 // ===== SIDEBAR TOGGLE =====
 function setupSidebarToggle() {
-  document.getElementById('sidebarToggle').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.toggle('collapsed');
+  const toggle = document.getElementById('sidebarToggle');
+  toggle.setAttribute('aria-expanded', String(window.innerWidth > 991.98));
+  toggle.addEventListener('click', () => {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.classList.toggle('collapsed');
     document.getElementById('content').classList.toggle('expanded');
+    // On small screens the sidebar starts off-canvas, so 'collapsed' means
+    // it has been opened; on desktop it means the opposite.
+    const isOpen = window.innerWidth <= 991.98
+      ? sidebar.classList.contains('collapsed')
+      : !sidebar.classList.contains('collapsed');
+    toggle.setAttribute('aria-expanded', String(isOpen));
   });
 }
 
@@ -52,6 +61,13 @@ function showSection(section) {
   // Update active sidebar link
   document.querySelectorAll('#sidebar ul li').forEach(li => li.classList.remove('active'));
   event.target.closest('li').classList.add('active');
+
+  // On small screens, close the off-canvas sidebar after navigating
+  if (window.innerWidth <= 991.98) {
+    document.getElementById('sidebar').classList.remove('collapsed');
+    document.getElementById('content').classList.remove('expanded');
+    document.getElementById('sidebarToggle').setAttribute('aria-expanded', 'false');
+  }
 
   // Render analytics charts when switching to that section
   if (section === 'charts') renderAnalyticsCharts();
