@@ -1,2 +1,4 @@
 node_modules/
 .env
+projects.db
+*.db-journal

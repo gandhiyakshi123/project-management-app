@@ -1,6 +1,5 @@
 ## Live Demo
-[Click here to view live app](https://project-management-app-prod.up.railway.app)
-> Run locally to see pre-populated project data.
+[Live app](https://project-management-app-prod.up.railway.app) — note: the demo needs a redeploy after the PORT fix in this repo; if it returns 404, run locally instead. Sample projects are seeded automatically on first run.
 
 
 # Project Management Dashboard
@@ -9,7 +8,7 @@
 
 ### Prerequisites
 Make sure you have the following installed:
-- [Node.js](https://nodejs.org) (v14 or higher)
+- [Node.js](https://nodejs.org) (v20 or higher)
 - npm (comes with Node.js)
 
 ### Steps to Run
@@ -18,7 +17,7 @@ Make sure you have the following installed:
    npm install
 
 2. **Start the server**
-   node app.js
+   npm start
 
 3. **Open in browser**
     http://localhost:3000
